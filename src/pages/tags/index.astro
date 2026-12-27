@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { BASE } from '../../utils';
+
+const posts = await getCollection('posts', ({ data }) => !data.draft);
+const counts = new Map<string, number>();
+for (const p of posts) for (const t of p.data.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
+const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
+---
+
+<BaseLayout title="태그" description="에이전트 노트의 글을 주제별로 둘러보세요.">
+  <section class="page-head">
+    <h1>태그</h1>
+    <p>주제별로 글을 찾아보세요.</p>
+  </section>
+  <section class="section" style="margin-top: 1.5rem;">
+    <div class="tag-cloud">
+      {
+        tags.map(([t, n]) => (
+          <a class="tag" href={`${BASE}/tags/${encodeURIComponent(t)}/`}>
+            {t}<span class="count">{n}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

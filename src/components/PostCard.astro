@@ -1,0 +1,20 @@
+---
+import { BASE, fmtDate } from '../utils';
+
+interface Props {
+  post: import('astro:content').CollectionEntry<'posts'>;
+}
+const { post } = Astro.props;
+const d = post.data;
+---
+
+<a class="post-card" href={`${BASE}/posts/${post.id}/`}>
+  <div class="post-card-meta">
+    <time datetime={d.pubDate.toISOString()}>{fmtDate(d.pubDate)}</time>
+  </div>
+  <h3>{d.title}</h3>
+  <p>{d.description}</p>
+  <div class="tags">
+    {d.tags.map((t) => <span class="tag">{t}</span>)}
+  </div>
+</a>

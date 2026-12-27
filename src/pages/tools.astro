@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AffiliateNote from '../components/AffiliateNote.astro';
+import { TOOLS } from '../data/tools';
+
+const hasAffiliate = TOOLS.some((t) => t.affiliate);
+---
+
+<BaseLayout
+  title="추천 도구"
+  description="에이전트 노트에서 실제로 써본 AI 에이전트·코딩 에이전트 도구 목록입니다."
+>
+  <section class="page-head">
+    <h1>추천 도구</h1>
+    <p>이 블로그에서 실제로 다루는 도구들입니다. 직접 써본 것만, 확인된 공식 링크만 남깁니다.</p>
+  </section>
+  <section class="section" style="margin-top: 1rem;">
+    {hasAffiliate && <AffiliateNote />}
+    <div class="tool-grid">
+      {
+        TOOLS.map((t) => (
+          <div class="tool-card">
+            <h2>
+              <a href={t.url} target="_blank" rel={t.affiliate ? 'nofollow sponsored' : 'noopener'}>
+                {t.name}
+              </a>
+            </h2>
+            <p>{t.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

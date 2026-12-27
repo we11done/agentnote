@@ -1,0 +1,17 @@
+---
+// 광고 자리 placeholder. AdSense 승인 후:
+//   1) BaseLayout.astro의 <head>에 있는 AdSense 스크립트 주석을 해제하고 게시자 ID를 넣습니다.
+//   2) '자동 광고'만 쓸 경우 이 컴포넌트는 그대로 두면 됩니다(화면에 표시되지 않음).
+//   3) 수동 광고 단위를 넣으려면 아래 <ins>의 주석을 풀고, data-ad-client / data-ad-slot을 채우고,
+//      class에 "is-active"를 추가하세요.
+interface Props {
+  label?: string;
+}
+const { label = 'in-content' } = Astro.props;
+---
+
+<div class="ad-slot" data-slot={label} aria-hidden="true">
+  <!--
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="NNNNNNNNNN" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  -->
+</div>

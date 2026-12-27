@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+import { byDateDesc } from '../../utils';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(byDateDesc);
+---
+
+<BaseLayout title="전체 글" description="에이전트 노트의 모든 글을 최신순으로 볼 수 있습니다.">
+  <section class="page-head">
+    <h1>전체 글</h1>
+    <p>총 {posts.length}편 · 최신순</p>
+  </section>
+  <section class="section" style="margin-top: 1.5rem;">
+    <div class="grid">
+      {posts.map((p) => <PostCard post={p} />)}
+    </div>
+  </section>
+</BaseLayout>

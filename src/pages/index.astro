@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../site';
+import { BASE, byDateDesc } from '../utils';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(byDateDesc);
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort((a, b) => a.localeCompare(b, 'ko'));
+---
+
+<BaseLayout title={SITE.name} description={SITE.description}>
+  <section class="hero">
+    <h1>AI 에이전트로<br />반복되는 일을 자동화하세요</h1>
+    <p class="lede">
+      {SITE.name}은 AI 에이전트와 코딩 에이전트를 실제로 설치하고 써보며 남기는 기록입니다. 설치 가이드, 모델 비교,
+      비용 절약, 보안까지 — 검증된 출처가 있는 정보만 다립니다.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href={`${BASE}/posts/`}>전체 글 보기</a>
+      <a class="btn" href={`${BASE}/tools/`}>추천 도구</a>
+    </div>
+    <div class="tags">
+      {tags.map((t) => <a class="tag" href={`${BASE}/tags/${encodeURIComponent(t)}/`}>{t}</a>)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>최근 글</h2>
+      <a href={`${BASE}/posts/`}>모두 보기 →</a>
+    </div>
+    <div class="grid">
+      {posts.map((p) => <PostCard post={p} />)}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,22 @@
+---
+import { TOOLS } from '../data/tools';
+import AffiliateNote from './AffiliateNote.astro';
+const hasAffiliate = TOOLS.some((t) => t.affiliate);
+---
+
+<div class="aside-box">
+  <h2>추천 도구</h2>
+  <ul class="tool-list">
+    {
+      TOOLS.slice(0, 4).map((t) => (
+        <li>
+          <a href={t.url} target="_blank" rel={t.affiliate ? 'nofollow sponsored' : 'noopener'}>
+            {t.name}
+          </a>
+          <small>{t.desc}</small>
+        </li>
+      ))
+    }
+  </ul>
+  {hasAffiliate && <p class="aside-note">일부 링크는 제휴 링크입니다.</p>}
+</div>

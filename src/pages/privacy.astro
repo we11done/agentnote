@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site';
+import { fmtDate } from '../utils';
+
+const updated = fmtDate(new Date('2026-12-27'));
+---
+
+<BaseLayout title="개인정보처리방침" description="에이전트 노트의 개인정보처리방침">
+  <section class="page-head">
+    <h1>개인정보처리방침</h1>
+    <p>시행일: {updated}</p>
+  </section>
+  <section class="section" style="margin-top: 1rem;">
+    <div class="prose">
+      <p>
+        {SITE.name}(이하 "사이트")은 방문자의 개인정보를 소중히 여기며, 관련 법령을 준수합니다. 이 방침은 사이트 이용
+        과정에서 어떤 정보가 어떻게 처리되는지 설명합니다.
+      </p>
+
+      <h2>1. 수집하는 정보</h2>
+      <p>
+        사이트는 회원가입 없이 이용할 수 있으며, 이름·이메일 등을 직접 수집하지 않습니다. 다만 사이트 이용 시
+        방문 기기·브라우저 정보, 접속 일시, 조회한 페이지 등 자동으로 생성되는 로그가 생성될 수 있습니다.
+      </p>
+
+      <h2>2. 쿠키와 광고</h2>
+      <p>
+        사이트는 Google AdSense 등 제3자 광고 서비스를 이용할 수 있습니다. Google을 포함한 제3자 광고 사업자는 쿠키를
+        사용하여 방문자의 이전 방문 기록을 기반으로 맞춤 광고를 게재할 수 있습니다. 맞춤 광고를 원하지 않는 경우
+        <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 광고 설정</a>에서 비활성화할 수 있습니다.
+      </p>
+
+      <h2>3. 접속 통계</h2>
+      <p>
+        사이트 개선을 위해 방문 통계 도구를 사용할 수 있으며, 이 경우 익명화된 방문 데이터가 수집됩니다. 수집되는
+        항목이 달라지면 이 방침을 갱신합니다.
+      </p>
+
+      <h2>4. 제휴 링크</h2>
+      <p>
+        일부 글에는 제휴 링크가 포함될 수 있습니다. 제휴 링크를 통해 구매·가입이 이루어지면 운영자에게 소정의 수수료가
+        지급되며, 이는 제3자 제휴 사업자의 쿠키 정책을 따릅니다. 제휴 링크가 포함된 글에는 이를 명시합니다.
+      </p>
+
+      <h2>5. 이용자의 권리</h2>
+      <p>
+        이용자는 언제든지 자신의 개인정보 처리에 대해 열람·정정·삭제를 요청할 수 있습니다. 문의는
+        <a href="/agentnote/contact/">문의 페이지</a>를 이용해 주세요.
+      </p>
+
+      <h2>6. 방침의 변경</h2>
+      <p>이 방침이 변경되는 경우 변경 내용과 시행일을 사이트에 공지합니다.</p>
+    </div>
+  </section>
+</BaseLayout>
